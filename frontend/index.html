@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Usuários</title>
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Gestão de Usuário</h1>
+            <p>Cadastre, Consulte, atualize e remova usuários em um só lugar.</p>
+            <section>
+                <div>
+                    <span>Dados do usuário</span>
+                    <h2>Gerenciar cadastro</h2>
+                </div>
+
+                <!-- ADAPTAR: nomes, IDs e tipos dos campos. As classes CSS podem ficar iguais. -->
+                <div class="fields">
+                    <label class="field">
+                        <span>ID:</span>
+                        <input type="text" id="id" placeholder="ex:007" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>CPF:</span>
+                        <input type="text" id="cpf" placeholder="CPF do usuário">
+                    </label>
+                    <label class="field">
+                        <span>email:</span>
+                        <input type="text" id="email" placeholder="Email" autocomplete="off">
+                    </label>
+                </div>
+                <!-- MANTER os onclick; devem chamar funções existentes no JS. -->
+                <div class="action">
+                    <button type="button" class="primary" onclick="criar()">Criar usuário</button>
+                    <button type="button" class="secondary" onclick="buscarTodos()">Buscar Todos</button>
+                    <button type="button" class="secondary" onclick="buscarUm()">Buscar por ID</button>
+                    <button type="button" class="secondary" onclick="alterar()">Alterar</button>
+                    <button type="button" class="danger" onclick="deletar()">Deletar</button>
+                </div>
+                <p class="feedback" id="resultado"></p>
+            </section>
+            <section>
+                <div>
+                    <span>Cadastros</span>
+                    <h2>Lista de usuários</h2>
+                    <ul id="listausuarios"></ul>
+                </div>
+            </section>
+        </header>
+    </main>
+    <!-- MANTER: conecta este HTML ao JavaScript do frontend. -->
+    <script src="scripts/index.js"></script>
+</body>
+</html>
