@@ -13,7 +13,7 @@ app.post("/api/v1/pessoa", (req, res) => {
 
    if( !id || !cpf || !email){ 
 //avisar que é pra enviar tudo
- res.send ({ message: "Avisar que é pra enviar tudo"})
+ res.send ({ message: "Avisar que é pra enviar tudo.."})
  return
    }
     
