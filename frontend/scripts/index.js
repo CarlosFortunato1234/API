@@ -33,7 +33,7 @@ async function buscarTodos(){
     data.forEach(tarefa => {
         const li = document.createElement("li")
         // ADAPTAR: campos exibidos na lista.
-        li.innerText = "ID: " + tarefa.id + " descricao: " + tarefa.descricao + " DATA " + tarefa.data + "CONCLUÍDO: " + tarefa.concluido
+        li.innerText = "ID: " + tarefa.id + " descricao: " + tarefa.descricao + " DATA " + tarefa.data + " CONCLUÍDO: " + tarefa.concluido
         lista.appendChild(li)
     })
 }
@@ -110,4 +110,36 @@ async function alterarConcluido(){
     document.getElementById('concluido').checked = dados.concluido
 
     buscarTodos()
+}
+
+// R - GET por ID: consulta uma pessoa e preenche os campos.
+async function buscarPendente(){
+    const id = Number(document.getElementById('id').value)
+    // ADAPTAR: mesma rota e porta do backend.
+    const response = await fetch(`http://localhost:3004/api/v1/tarefa/${id}/pendente`)
+    const dados= await response.json()
+    const resultado = document.getElementById('resultado')
+
+    const lista = document.getElementById('listatarefas')
+lista.innerHTML = ""
+
+    if(dados.message){
+        resultado.innerText = dados.message
+        return
+    }
+
+    // ADAPTAR: campos que serão preenchidos após a busca.
+      document.getElementById('id').value = dados.id
+      document.getElementById('descricao').value = dados.descricao
+      document.getElementById('data').value = dados.data
+      document.getElementById('concluido').checked = dados.concluido
+     
+      const li = document.createElement("li")
+
+
+li.innerText = "ID: " + dados.id + " DESCRICAO: " + dados.descricao + " DATA: " + dados.data + " CONCLUÍDO: " + dados.concluido
+
+lista.appendChild(li)
+
+        resultado.innerText = 'Tarefa pendente encontrada'
 }
