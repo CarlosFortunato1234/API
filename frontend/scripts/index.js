@@ -1,38 +1,39 @@
-// GUIA: leia o README.md. Troque somente rotas, campos e mensagens conforme a questão.
+
 // Os IDs dos inputs devem ser iguais aos usados no HTML.
 // C - POST: pega valores dos inputs e envia JSON.
 async function criar(){
     const id = Number(document.getElementById('id').value)
     // ADAPTAR: ler os campos solicitados no enunciado.
-    const cpf = document.getElementById('cpf').value
-    const email = document.getElementById('email').value
+    const descricao = document.getElementById('descricao').value
+    const data = document.getElementById('data').value
+    const concluido = document.getElementById('concluido').checked
 
     // ADAPTAR: mesma rota e porta do backend.
-    const response = await fetch('http://localhost:3000/api/v1/pessoa', {
+    const response = await fetch('http://localhost:3004/api/v1/tarefa', {
         "method": "POST",
         "headers": {
             "content-type": "application/json"
         },
-        "body": JSON.stringify({id, cpf, email}) // ADAPTAR: campos do POST
+        "body": JSON.stringify({id, descricao, data, concluido}) // ADAPTAR: campos do POST
     })
 
-    const data = await response.json()
+    const dados = await response.json()
     const resultado = document.getElementById('resultado')
-    resultado.innerText = data.message
+    resultado.innerText = dados.message
 }
 
 // R - GET: recebe um array e monta os itens da lista.
 async function buscarTodos(){
     // ADAPTAR: mesma rota e porta do backend.
-    const response = await fetch('http://localhost:3000/api/v1/pessoas')
+    const response = await fetch('http://localhost:3004/api/v1/tarefa')
     const data = await response.json()
-    const lista = document.getElementById('listausuarios')
+    const lista = document.getElementById('listatarefas')
 
     lista.innerHTML = ""
-    data.forEach(pessoa => {
+    data.forEach(tarefa => {
         const li = document.createElement("li")
         // ADAPTAR: campos exibidos na lista.
-        li.innerText = "ID: " + pessoa.id + " CPF: " + pessoa.cpf + " EMAIL: " + pessoa.email
+        li.innerText = "ID: " + tarefa.id + " descricao: " + tarefa.descricao + " DATA " + tarefa.data + "CONCLUÍDO: " + tarefa.concluido
         lista.appendChild(li)
     })
 }
@@ -41,20 +42,20 @@ async function buscarTodos(){
 async function alterar(){
     const id = Number(document.getElementById('id').value)
     // ADAPTAR: ler os campos solicitados no enunciado.
-    const cpf = document.getElementById('cpf').value
-    const email = document.getElementById('email').value
+    const descricao = document.getElementById('descricao').value
+    const data = document.getElementById('data').value
 
     // ADAPTAR: mesma rota e porta do backend.
-    const response = await fetch(`http://localhost:3000/api/v1/pessoa/${id}`, {
+    const response = await fetch(`http://localhost:3004/api/v1/tarefa/${id}`, {
         method: "PUT",
         headers: {
             "content-type": "application/json"
         },
-        body: JSON.stringify({cpf, email}) // ADAPTAR: campos do PUT (ID na URL)
+        body: JSON.stringify({data, descricao}) // ADAPTAR: campos do PUT (ID na URL)
     })
 
-    const data = await response.json()
-    document.getElementById('resultado').innerText = data.message
+    const dados = await response.json()
+    document.getElementById('resultado').innerText = dados.message
 }
 
 // D - DELETE: basta o ID na URL.
@@ -62,29 +63,51 @@ async function deletar(){
     const id = Number(document.getElementById('id').value)
 
     // ADAPTAR: mesma rota e porta do backend.
-    const response = await fetch(`http://localhost:3000/api/v1/pessoa/${id}`, {
+    const response = await fetch(`http://localhost:3004/api/v1/tarefa/${id}`, {
         method: "DELETE"
     })
 
-    const data = await response.json()
-    document.getElementById('resultado').innerText = data.message
+    const dados = await response.json()
+    document.getElementById('resultado').innerText = dados.message
 }
 
 // R - GET por ID: consulta uma pessoa e preenche os campos.
 async function buscarUm(){
     const id = Number(document.getElementById('id').value)
     // ADAPTAR: mesma rota e porta do backend.
-    const response = await fetch(`http://localhost:3000/api/v1/pessoa/${id}`)
-    const data = await response.json()
+    const response = await fetch(`http://localhost:3004/api/v1/tarefa/${id}`)
+    const dados= await response.json()
     const resultado = document.getElementById('resultado')
 
-    if(data.message){
-        resultado.innerText = data.message
+    if(dados.message){
+        resultado.innerText = dados.message
         return
     }
 
     // ADAPTAR: campos que serão preenchidos após a busca.
-    document.getElementById('cpf').value = data.cpf
-    document.getElementById('email').value = data.email
-    resultado.innerText = 'Pessoa encontrada'
+      document.getElementById('id').value = dados.id
+      document.getElementById('descricao').value = dados.descricao
+      document.getElementById('data').value = dados.data
+      document.getElementById('concluido').checked = dados.concluido
+
+        resultado.innerText = 'Tarefa encontrada'
+}
+
+async function alterarConcluido(){
+    const id = Number(document.getElementById('id').value)
+
+    const response = await fetch(`http://localhost:3004/api/v1/tarefas/${id}/concluido`, {
+        method: "PUT"
+    })
+
+    const dados = await response.json()
+
+    if(dados.message){
+        document.getElementById('resultado').innerText = dados.message
+        return
+    }
+
+    document.getElementById('concluido').checked = dados.concluido
+
+    buscarTodos()
 }

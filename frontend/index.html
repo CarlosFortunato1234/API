@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão de Usuários</title>
+    <title>Gestão de Tarefas</title>
     <link rel="stylesheet" href="styles/index.css">
 </head>
 
 <body>
     <main>
         <header>
-            <h1>Gestão de Usuário</h1>
-            <p>Cadastre, Consulte, atualize e remova usuários em um só lugar.</p>
+            <h1>Gestão de Tarefas</h1>
+            <p>Cadastre, Consulte, atualize e remova tarefas em um só lugar.</p>
             <section>
                 <div>
-                    <span>Dados do usuário</span>
-                    <h2>Gerenciar cadastro</h2>
+                    <span>Dados da tarefa</span>
+                    <h2>Gerenciar cadastro de tarefa</h2>
                 </div>
 
                 <!-- ADAPTAR: nomes, IDs e tipos dos campos. As classes CSS podem ficar iguais. -->
@@ -26,29 +26,34 @@
                         <input type="text" id="id" placeholder="ex:007" autocomplete="off">
                     </label>
                     <label class="field">
-                        <span>CPF:</span>
-                        <input type="text" id="cpf" placeholder="CPF do usuário">
+                        <span>DESCRICAO:</span>
+                        <input type="text" id="descricao" placeholder="Descricao da tarefa">
                     </label>
                     <label class="field">
-                        <span>email:</span>
-                        <input type="text" id="email" placeholder="Email" autocomplete="off">
+                        <span>DATA::</span>
+                        <input type="date" id="data" placeholder="DATA" autocomplete="off">
+                    </label>
+                      <label class="field">
+                        <span>Concluído: </span>
+                        <input type="checkbox" id="concluido" placeholder="CONCLUIDO?" autocomplete="off">
                     </label>
                 </div>
                 <!-- MANTER os onclick; devem chamar funções existentes no JS. -->
                 <div class="action">
-                    <button type="button" class="primary" onclick="criar()">Criar usuário</button>
-                    <button type="button" class="secondary" onclick="buscarTodos()">Buscar Todos</button>
-                    <button type="button" class="secondary" onclick="buscarUm()">Buscar por ID</button>
-                    <button type="button" class="secondary" onclick="alterar()">Alterar</button>
-                    <button type="button" class="danger" onclick="deletar()">Deletar</button>
+                    <button type="button" class="primary" onclick="criar()">Criar tarefa</button>
+                    <button type="button" class="secondary" onclick="buscarTodos()">Buscar Todas as tarefas</button>
+                    <button type="button" class="secondary" onclick="buscarUm()">Buscar a tarefa por ID</button>
+                    <button type="button" class="secondary" onclick="alterar()">Alterar tarefa</button>
+                    <button type="button" class="danger" onclick="deletar()">Deletar tarefa</button>
+                    <button type="button" class="secondary" onclick="alterarConcluido()">Inverter conclusão</button>
                 </div>
                 <p class="feedback" id="resultado"></p>
             </section>
             <section>
                 <div>
                     <span>Cadastros</span>
-                    <h2>Lista de usuários</h2>
-                    <ul id="listausuarios"></ul>
+                    <h2>Lista de tarefas</h2>
+                    <ul id="listatarefas"></ul>
                 </div>
             </section>
         </header>

@@ -1,85 +1,118 @@
-// MODELO CORINGA: troque as rotas, os campos e as regras do enunciado.
 import express from "express";
 import db from './repository/index.js'
 import cors from 'cors'
 const app = express();
 
-app.use(express.json())
-app.use(cors())
+app.use(express.json ())
+app.use (cors())
+ 
+//C
+app.post("/api/v1/tarefa", (req, res) => {
 
-// C - POST: recebe campos do body, valida e salva no array.
-// ADAPTAR: rota, campos, validacao e objeto do push.
-app.post("/api/v1/pessoa", (req, res) => {
-    const {id, cpf, email} = req.body // ADAPTAR: campos do cadastro
+const {id, descricao, data, concluido} = req.body
 
-    if(!id || !cpf || !email){ // ADAPTAR: campos obrigatórios
-        res.send({ message: "Avisar que é pra enviar tudo" })
-        return
-    }
+  if (!id || !descricao || !data || concluido === undefined){
+//avisar que é pra enviar tudo
+ res.send ({ message: "Envie todas as informações para criar a lista de tarefas!"})
+ return
+   }
+    
+  //cadastrar no banco
+  db.push({ id,descricao, data, concluido}) 
+  res.status(201).send({ message: "Tarefa cadastrado com sucesso"})
+  
+})
+//R
+app.get("/api/v1/tarefa", (req, res) => {
 
-    db.push({ id: Number(id), cpf, email }) // ADAPTAR: objeto salvo
-    res.send({ message: "Pessoa criada com sucesso" })
+res.status(200).send(db);
+
+
 })
 
-// R - GET por ID: params pega o ID da URL. find procura um registro.
-app.get("/api/v1/pessoa/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const pessoa = db.find(item => item.id === id)
+app.get("/api/v1/tarefa/:id", (req, res) => {
 
-    if(!pessoa){
-        res.send({ message: "Pessoa não encontrada!" })
-        return
+const id = Number(req.params.id)
+const tarefa = db.find(item => item.id === id)
+if (!tarefa) {
+  return res.status(404).send({
+    message: "Tarefa não encontrada!"
+  })
+}
+res.status(200).send (tarefa);
+
+
+})
+//U
+//aqui eu peguei um exemplo de atualizar descrição e data.
+app.put("/api/v1/tarefa/:id", (req, res) => {
+  const id = Number(req.params.id)
+  const tarefa = db.find (item => item.id === id)
+
+  if (!tarefa) {
+    res.status(404).send({message: "tarefa não encontrada!"})
+    return
+  }
+   const { descricao, data} = req.body || {}
+
+   if (!descricao || !data) {
+    res.status(400).send ({message: "Envie a descricao e a data!"})
+    return
+   }
+   tarefa.descricao = descricao
+   tarefa.data = data
+
+   res.status(200).send ({message: "Tarefa atualizada com sucesso! "})
+
+
+
+})
+//D
+// D - Excluir um livro
+app.delete("/api/v1/tarefa/:id", (req, res) => {
+  const id = Number(req.params.id)
+  const index = db.findIndex(item => item.id === id)
+
+  if (index === -1) {
+    return res.status(404).send({ message: "Tarefa não encontrada!" })
+  }
+
+  db.splice(index, 1)
+
+  res.status(200).send({ message: "Tarefa excluída com sucesso!" })
+})
+ 
+//alterar entre concluida e não concluida
+
+app.put ("/api/v1/tarefas/:id/concluido", (req, res) => {
+    const id = Number (req.params.id)
+    const tarefa= db.find (item => item.id == id)
+
+    if(!tarefa) {
+      return res.send ({ message: "Tarefa não encontrada!" })
     }
 
-    res.send(pessoa)
+    tarefa.concluido = ! tarefa.concluido
+
+    res.send(tarefa)
 })
+//consultar
 
-// R - GET todos: devolve o array diretamente (sem objeto pessoas).
-app.get("/api/v1/pessoas", (req, res) => {
-    res.send(db)
+// Mostrar a tarefa pelo ID somente se estiver pendente
+app.get("/api/v1/tarefa/:id/pendente", (req, res) => {
+  const id = Number(req.params.id)
+  const tarefa = db.find(item => item.id === id)
+
+  if (!tarefa) {
+    return res.send({ message: "Tarefa não encontrada!" })
+  }
+
+  if (tarefa.concluido == false) {
+    res.send(tarefa)
+  } else {
+    res.send({ message: "Essa tarefa já foi concluída!" })
+  }
 })
-
-// U - PUT: recebe ID pela URL e novos dados pelo body.
-// ADAPTAR: rota, campos e atribuicoes dentro do forEach.
-app.put("/api/v1/pessoa/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const {cpf, email} = req.body // ADAPTAR: campos alteráveis
-    let encontrou = false
-
-    if(!cpf || !email){
-        return res.send({ message: "Envie CPF e email" })
-    }
-
-    db.forEach(pessoa => {
-        if(pessoa.id === id){
-            // ADAPTAR: atribuir os novos valores.
-            pessoa.cpf = cpf
-            pessoa.email = email
-            encontrou = true
-        }
-    })
-
-    if(!encontrou){
-        return res.send({ message: "Pessoa não encontrada!" })
-    }
-
-    res.send({ message: "Pessoa alterada com sucesso" })
-})
-
-// D - DELETE: findIndex encontra a posicao; splice remove 1 item.
-// ADAPTAR: rota, nome do registro e mensagens.
-app.delete("/api/v1/pessoa/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const posicao = db.findIndex(pessoa => pessoa.id === id)
-
-    if(posicao === -1){
-        return res.send({ message: "Pessoa não encontrada!" })
-    }
-
-    db.splice(posicao, 1)
-    res.send({ message: "Pessoa deletada com sucesso" })
-})
-
-app.listen(3000, () => {
-    console.log(`Servidor rodando em http://localhost:3000`);
+app.listen(3004, () => {
+  console.log(`Servidor rodando em http://localhost:3004`);
 });

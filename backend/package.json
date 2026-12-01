@@ -1,27 +1,25 @@
-
-
 {
-  "name": "anotacao-ads",
+  "name": "AvaliacaoFullStack",
   "version": "1.0.0",
-  "description": "Minha primeira API",
-  "homepage": "https://github.com/CarlosFortunato1234/API#readme",
+  "description": "FullStack",
+  "homepage": "https://github.com/CarlosFortunato1234/ESTUDOS_PROVA_EXERCICIO2#readme",
   "bugs": {
-    "url": "https://github.com/CarlosFortunato1234/API/issues"
+    "url": "https://github.com/CarlosFortunato1234/ESTUDOS_PROVA_EXERCICIO2/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CarlosFortunato1234/API.git"
+    "url": "git+https://github.com/CarlosFortunato1234/ESTUDOS_PROVA_EXERCICIO2.git"
   },
   "license": "ISC",
   "author": "Carlos Daniel",
   "type": "module",
-  "main": "index.js",
+  "main": "exemplo.js",
   "scripts": {
     "test": "jest",
     "dev": "node --watch index.js"
   },
   "dependencies": {
-    "express": "^5.3.0",
-    "cors": "^2.8.5"
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
   }
 }
